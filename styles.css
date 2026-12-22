@@ -1969,20 +1969,189 @@ html:not([data-os="desktop"]) .qr-card { display: none; }
 }
 
 /* ---------------- Responsive ---------------- */
-@media (max-width: 419px) {
-  .store { padding-inline: 16px 18px; }
-  .float { font-size: 0.7rem; padding: 8px 10px 8px 8px; }
-  .float small { font-size: 0.64rem; }
-  .float .av.sm, .float-ic, .mini-eq { width: 26px; height: 26px; }
-  .proof { flex-direction: column; gap: 10px; }
-}
-
 @media (max-width: 719px) {
+  :root { --pad: 16px; --radius: 20px; }
+
+  .nav-inner { height: 60px; gap: 10px; }
+  .brand { gap: 8px; font-size: 0.98rem; }
+  .brand-logo { width: 30px; height: 30px; border-radius: 9px; }
+  .lang-toggle { min-height: 36px; padding: 0 12px; font-size: 0.8rem; }
+
+  .hero { gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+  .eyebrow { padding: 5px 12px 5px 8px; font-size: 0.72rem; }
+  .headline { margin-top: 16px; font-size: clamp(2.2rem, 9.4vw, 3.1rem); }
+  html[lang="am"] .headline { font-size: clamp(1.95rem, 8.2vw, 2.7rem); }
+  .lede { margin-top: 14px; font-size: 0.95rem; }
+  .cta { margin-top: 22px; }
+  .cta-row { gap: 10px; }
+
   .view-ios .store-primary,
   .view-desktop .store { flex: 1 1 100%; }
-  .hero-visual { min-height: 500px; margin-block: 24px; }
+  .store {
+    min-height: 52px;
+    gap: 10px;
+    padding: 8px 16px 8px 14px;
+    border-radius: 16px;
+  }
+  .store-icon { width: 24px; height: 24px; }
+  .store-txt small { font-size: 0.66rem; }
+  .store-txt b { font-size: 1.02rem; }
+  .text-link { margin-top: 12px; font-size: 0.84rem; }
+
+  .steps { gap: 6px; margin-top: 12px; }
+  .steps li { gap: 5px; padding: 10px 6px; border-radius: 14px; }
+  .steps span { width: 22px; height: 22px; font-size: 0.72rem; }
+  .steps em { font-size: 0.74rem; }
+  .early { margin-top: 12px; font-size: 0.8rem; }
+
+  .proof { margin-top: 22px; gap: 10px; font-size: 0.8rem; }
+  .avatars .av { width: 28px; height: 28px; margin-left: -8px; }
+
+  .hero-visual { min-height: 0; margin-block: 12px; }
+  .device {
+    width: min(276px, 74vw);
+    padding: 9px;
+    border-radius: 44px;
+  }
+  .screen { border-radius: 36px; }
   .f2 { display: none; }
-  .ripples i { width: 320px; height: 320px; }
+  .ripples i { width: 280px; height: 280px; }
+  .float {
+    gap: 8px;
+    padding: 8px 10px 8px 8px;
+    border-radius: 14px;
+    font-size: 0.7rem;
+  }
+  .float small { font-size: 0.64rem; }
+  .float .av.sm, .float-ic, .mini-eq { width: 26px; height: 26px; }
+  .f1 { bottom: -1%; left: -2%; }
+  .f3 { top: 10%; right: -4%; }
+
+  .spectrum-wrap { height: 64px; }
+  .marquee { padding: 14px 0; }
+  .marquee-track { gap: 20px; font-size: 1.05rem; }
+
+  .section { padding-block: clamp(48px, 10vw, 72px) 0; }
+  .section-head { margin-bottom: 28px; }
+  .kicker { margin-bottom: 10px; font-size: 0.74rem; }
+  .section h2 { font-size: clamp(1.65rem, 7.2vw, 2.3rem); }
+  .section-sub { margin-top: 10px; font-size: 0.95rem; }
+
+  .how, .bento, .desk-grid { gap: 12px; }
+  .how-card, .tile { padding: 18px; }
+  .how-num { top: 10px; right: 16px; font-size: 3.1rem; }
+  .how-ic {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+  }
+  .how-ic svg { width: 20px; height: 20px; }
+  .how-card h3, .tile h3, .card h3 { font-size: 1.08rem; }
+  .how-card p, .tile p { margin-top: 6px; font-size: 0.88rem; }
+
+  .tile-ic { width: 30px; height: 30px; margin-bottom: 12px; }
+  .badge-stack { gap: 8px; margin-top: 18px; }
+  .vcard { gap: 10px; padding: 10px 12px; border-radius: 14px; }
+  .vcard b { font-size: 0.86rem; }
+  .vcard small { font-size: 0.74rem; }
+  .av.sm { width: 30px; height: 30px; }
+  .role-tags { gap: 6px; margin-top: 14px; }
+  .role-tags li { padding: 5px 10px; font-size: 0.74rem; }
+  .chat { margin-top: 14px; }
+  .bubble { padding: 8px 12px; font-size: 0.84rem; }
+  .os-pills { gap: 8px; margin-top: 16px; }
+  .os-pills span { padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; }
+
+  .dl-shell { padding: 28px 14px 18px; border-radius: 24px; }
+  .dl-logo { width: 52px; height: 52px; margin-bottom: 14px; padding: 6px; border-radius: 14px; }
+  .card { padding: 16px; }
+  .card-copy { margin: 6px 0 14px; font-size: 0.86rem; }
+  .steps.compact li { padding: 8px 4px; }
+  .steps.compact em { font-size: 0.7rem; }
+
+  .footer { padding-block: 28px calc(18px + env(safe-area-inset-bottom)); }
+  .footer-word { margin: 20px 0 4px; font-size: clamp(3.2rem, 22vw, 7rem); }
+}
+
+@media (max-width: 379px) {
+  :root { --pad: 12px; --radius: 16px; }
+
+  .nav-inner { height: 54px; }
+  .brand { font-size: 0.92rem; }
+  .brand-logo { width: 28px; height: 28px; }
+  .lang-toggle { min-height: 34px; padding: 0 10px; font-size: 0.76rem; }
+
+  .hero { gap: 18px; padding-top: 12px; }
+  .eyebrow { font-size: 0.66rem; letter-spacing: 0.04em; }
+  .headline { margin-top: 12px; font-size: clamp(1.9rem, 9vw, 2.3rem); }
+  html[lang="am"] .headline { font-size: clamp(1.7rem, 8vw, 2.05rem); }
+  .lede { margin-top: 12px; font-size: 0.88rem; }
+  .cta { margin-top: 16px; }
+
+  .store {
+    min-height: 48px;
+    gap: 8px;
+    padding: 7px 12px 7px 12px;
+    border-radius: 14px;
+  }
+  .store-icon { width: 22px; height: 22px; }
+  .store-txt small { font-size: 0.62rem; }
+  .store-txt b { font-size: 0.92rem; }
+  .text-link { font-size: 0.78rem; }
+
+  .steps li { padding: 8px 4px; border-radius: 12px; }
+  .steps span { width: 20px; height: 20px; font-size: 0.68rem; }
+  .steps em { font-size: 0.66rem; line-height: 1.25; }
+
+  .proof { flex-direction: column; gap: 8px; font-size: 0.74rem; }
+  .proof-check { width: 16px; height: 16px; }
+
+  .device {
+    width: min(236px, 78vw);
+    padding: 8px;
+    border-radius: 38px;
+  }
+  .screen { border-radius: 31px; }
+  .float { font-size: 0.64rem; padding: 6px 8px 6px 6px; }
+  .float small { font-size: 0.58rem; }
+  .float .av.sm, .float-ic, .mini-eq { width: 22px; height: 22px; }
+  .f3 { top: 6%; right: -6%; }
+
+  .section { padding-block: 40px 0; }
+  .section-head { margin-bottom: 20px; }
+  .section h2 { font-size: clamp(1.45rem, 7.4vw, 1.85rem); }
+
+  .how-card, .tile, .card { padding: 14px; }
+  .how-num { font-size: 2.5rem; }
+  .how-ic { width: 36px; height: 36px; margin-bottom: 12px; }
+  .how-card h3, .tile h3, .card h3 { font-size: 1rem; }
+  .how-card p, .tile p, .card-copy { font-size: 0.82rem; }
+
+  .vcard { padding: 8px 10px; }
+  .vcard b { font-size: 0.8rem; }
+  .av.sm { width: 28px; height: 28px; }
+
+  .dl-shell { padding: 22px 12px 14px; }
+  .dl-logo { width: 44px; height: 44px; }
+  .footer-word { font-size: clamp(2.8rem, 22vw, 5.5rem); }
+}
+
+@media (max-width: 359px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps li {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 319px) {
+  :root { --pad: 10px; }
+  .device { width: min(214px, 80vw); }
+  .f3 { display: none; }
 }
 
 @media (min-width: 720px) {
