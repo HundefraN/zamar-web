@@ -7,12 +7,12 @@ const ANDROID_PLAY_STORE_LIVE = false;
 
 const CONFIG = {
   IOS_APP_STORE_URL: "https://apps.apple.com/app/id6757632654",
-  ANDROID_APK_URL: "https://github.com/HundefraN/zamar-releases/releases/download/v1.1.9/Zamar_Pro_v1.1.9.apk",
+  ANDROID_APK_URL: "https://github.com/HundefraN/zamar-releases/releases/download/v1.1.10/Zamar_Pro_v1.1.10.apk",
   TELEGRAM_URL: "",
   PLAY_STORE_PROD_URL: "https://play.google.com/store/apps/details?id=com.hundefra.zamar.app",
   PLAY_STORE_TESTING_URL: "https://play.google.com/apps/testing/com.hundefra.zamar.app",
   GOOGLE_GROUP_URL: "https://groups.google.com/g/zamar-pro-android-early-access",
-  ANDROID_VERSION: "1.1.9",
+  ANDROID_VERSION: "1.1.10",
   SITE_URL: "https://zamar.app",
 };
 
