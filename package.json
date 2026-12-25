@@ -1,0 +1,22 @@
+{
+  "name": "zamar-web",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "dev": "npx --yes serve -l 3000 .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HundefraN/zamar-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HundefraN/zamar-web/issues"
+  },
+  "homepage": "https://github.com/HundefraN/zamar-web#readme"
+}
