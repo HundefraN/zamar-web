@@ -212,7 +212,6 @@ const STRINGS = {
     docDesc: "ዛማር ፕሮን ያውርዱ — ደንበኞችን ከተረጋገጡ ሙዚቀኞች፣ ዘማሪዎች፣ ፕሮዲውሰሮች እና የቀረጻ ስቱዲዮዎች ጋር የሚያገናኝ ይፋዊ መተግበሪያ።",
   },
 };
-
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -228,7 +227,7 @@ function currentLang() {
   try {
     var saved = localStorage.getItem("zamar-lang");
     if (saved === "am" || saved === "en") return saved;
-  } catch (e) {}
+  } catch (e) { }
   return (navigator.language || "").toLowerCase().indexOf("am") === 0 ? "am" : "en";
 }
 
@@ -333,7 +332,7 @@ function applyLang(lang) {
 
   try {
     localStorage.setItem("zamar-lang", lang);
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function renderGuideMsg(el, text) {
