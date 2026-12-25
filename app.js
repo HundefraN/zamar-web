@@ -105,6 +105,12 @@ const STRINGS = {
     childSafety: "Child Safety",
     support: "Support",
     fine: "Zamar Pro is for adults 18 and older.",
+    dlGuideTitle: "Download started!",
+    dlGuideSub: "Zamar Pro for Android · v{version}",
+    dlGuideMsg: "Tap 'Open' when it finishes → tap 'Install'",
+    dlGuideTip: 'If asked, tap "Download anyway"',
+    dlGuideRetry: "Download again",
+    dlGuideClose: "Close download guide",
     docTitle: "Zamar Pro — Download the music collaboration app",
     docDesc: "Download Zamar Pro, the official app connecting clients with verified musicians, singers, producers, and recording studios.",
   },
@@ -196,6 +202,12 @@ const STRINGS = {
     childSafety: "የሕፃናት ደህንነት",
     support: "ድጋፍ",
     fine: "ዛማር ፕሮ ለ18 ዓመት እና ከዚያ በላይ ለሆኑ አዋቂዎች ነው።",
+    dlGuideTitle: "ማውረድ ተጀምሯል!",
+    dlGuideSub: "ዛማር ፕሮ ለአንድሮይድ · v{version}",
+    dlGuideMsg: "ሲጠናቀቅ 'Open' የሚለውን ይንኩ → 'Install' ይንኩ",
+    dlGuideTip: 'ከተጠየቁ "Download anyway" ይንኩ',
+    dlGuideRetry: "እንደገና ያውርዱ",
+    dlGuideClose: "መመሪያውን ዝጋ",
     docTitle: "ዛማር ፕሮ — የሙዚቃ ትብብር መተግበሪያ ያውርዱ",
     docDesc: "ዛማር ፕሮን ያውርዱ። ደንበኞችን ከተረጋገጡ ሙዚቀኞች፣ ዘማሪዎች፣ ፕሮዲውሰሮች እና የቀረጻ ስቱዲዮዎች ጋር ያገናኛል።",
   },
@@ -303,6 +315,16 @@ function applyLang(lang) {
     if (key in dict) el.textContent = fill(dict[key], CONFIG.ANDROID_VERSION);
   });
 
+  document.querySelectorAll("[data-i18n-guide]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n-guide");
+    if (key in dict) renderGuideMsg(el, fill(dict[key], CONFIG.ANDROID_VERSION));
+  });
+
+  var closeBtn = document.getElementById("dlGuideClose");
+  if (closeBtn && dict.dlGuideClose) {
+    closeBtn.setAttribute("aria-label", dict.dlGuideClose);
+  }
+
   document.querySelectorAll(".headline .line").forEach(function (line) {
     line.hidden = !line.textContent.trim();
   });
@@ -312,6 +334,71 @@ function applyLang(lang) {
   try {
     localStorage.setItem("zamar-lang", lang);
   } catch (e) {}
+}
+
+function renderGuideMsg(el, text) {
+  el.textContent = "";
+  var parts = String(text).split(/('[^']+'|→)/g);
+  parts.forEach(function (part) {
+    if (!part) return;
+    if (part === "→") {
+      var arrow = document.createElement("span");
+      arrow.className = "dl-guide-arrow";
+      arrow.textContent = "→";
+      el.appendChild(arrow);
+    } else if (part.length > 2 && part[0] === "'" && part[part.length - 1] === "'") {
+      var chip = document.createElement("b");
+      chip.className = "dl-guide-key";
+      chip.textContent = part;
+      el.appendChild(chip);
+    } else {
+      el.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+/* ---------- Android APK download guide ---------- */
+function initDownloadGuide() {
+  var guide = document.getElementById("dlGuide");
+  var closeBtn = document.getElementById("dlGuideClose");
+  if (!guide) return;
+
+  var hideTimer = 0;
+
+  function showGuide() {
+    clearTimeout(hideTimer);
+    guide.hidden = false;
+    guide.classList.remove("is-pulsing");
+    void guide.offsetWidth;
+    guide.classList.add("is-open", "is-pulsing");
+  }
+
+  function hideGuide() {
+    guide.classList.remove("is-open", "is-pulsing");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      if (!guide.classList.contains("is-open")) guide.hidden = true;
+    }, reduceMotion ? 0 : 320);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var link = e.target && e.target.closest ? e.target.closest("a[data-link]") : null;
+    if (!link) return;
+    var kind = link.getAttribute("data-link");
+    var isApk = kind === "apk" || (kind === "android" && !ANDROID_PLAY_STORE_LIVE);
+    if (isApk) showGuide();
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", hideGuide);
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && guide.classList.contains("is-open")) {
+      hideGuide();
+    }
+  });
 }
 
 /* ---------- Sticky nav state ---------- */
@@ -502,6 +589,7 @@ function init() {
   }
 
   initNav();
+  initDownloadGuide();
   initReveal();
   initPointer();
   initSpectrum();
