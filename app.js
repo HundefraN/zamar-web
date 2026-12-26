@@ -14,6 +14,7 @@ const CONFIG = {
   GOOGLE_GROUP_URL: "https://groups.google.com/g/zamar-pro-android-early-access",
   ANDROID_VERSION: "1.1.11",
   SITE_URL: "https://zamar.app",
+  DEVELOPER_URL: "https://eben-dev.vercel.app",
 };
 
 const STRINGS = {
@@ -105,6 +106,7 @@ const STRINGS = {
     childSafety: "Child Safety",
     support: "Support",
     fine: "Zamar Pro is for adults 18 and older.",
+    developedBy: "Developed by:",
     dlGuideTitle: "Download started!",
     dlGuideSub: "Zamar Pro for Android · v{version}",
     dlGuideMsg: "Tap 'Open' when it finishes → tap 'Install'",
@@ -202,6 +204,7 @@ const STRINGS = {
     childSafety: "የሕፃናት ደህንነት",
     support: "እገዛ",
     fine: "ዛማር ፕሮ ዕድሜያቸው 18 ዓመት እና ከዚያ በላይ ለሆኑ አዋቂዎች ነው።",
+    developedBy: "የተዘጋጀው በ:",
     dlGuideTitle: "ማውረድ ተጀምሯል!",
     dlGuideSub: "ዛማር ፕሮ ለአንድሮይድ · v{version}",
     dlGuideMsg: "ሲጠናቀቅ 'Open' የሚለውን ይንኩ → 'Install' የሚለውን ይንኩ",
@@ -212,6 +215,7 @@ const STRINGS = {
     docDesc: "ዛማር ፕሮን ያውርዱ — ደንበኞችን ከተረጋገጡ ሙዚቀኞች፣ ዘማሪዎች፣ ፕሮዲውሰሮች እና የቀረጻ ስቱዲዮዎች ጋር የሚያገናኝ ይፋዊ መተግበሪያ።",
   },
 };
+
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -245,6 +249,7 @@ function applyLinks() {
     telegram: CONFIG.TELEGRAM_URL,
     group: CONFIG.GOOGLE_GROUP_URL,
     testing: CONFIG.PLAY_STORE_TESTING_URL,
+    developer: CONFIG.DEVELOPER_URL,
   };
 
   document.querySelectorAll("[data-link]").forEach(function (el) {
