@@ -3,7 +3,7 @@
    change ANDROID_PLAY_STORE_LIVE to true. That is the only switch.
    Leave TELEGRAM_URL as "" to hide the Telegram button.
    ============================================================ */
-const ANDROID_PLAY_STORE_LIVE = false;
+const ANDROID_PLAY_STORE_LIVE = true;
 
 const CONFIG = {
   IOS_APP_STORE_URL: "https://apps.apple.com/app/id6757632654",
